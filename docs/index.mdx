@@ -1,0 +1,61 @@
+---
+title: Overview
+description: What tabletemplates-mcp is, how to install it and what every response contains.
+---
+
+# tabletemplates-mcp
+
+`tabletemplates-mcp` is a Model Context Protocol server over stdio. It answers questions about the
+[TableTemplates](https://tabletemplates.com/) catalog of Excel and Google Sheets templates: which template keywords
+people search for in the US, how much, in which category, and where a free template for that need already exists.
+
+It reads one file shipped in the package, `data/catalog.json`: 1,008 template keywords, each with an estimated monthly
+US search volume (2026) and one of 16 categories. 146 of those keywords link to a free, no-signup template on
+[tabletemplates.com/free/](https://tabletemplates.com/free/). The server makes no network call.
+
+## Install
+
+Node.js 18 or later.
+
+```bash
+npx -y tabletemplates-mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "tabletemplates": {
+      "command": "npx",
+      "args": ["-y", "tabletemplates-mcp"]
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add tabletemplates -- npx -y tabletemplates-mcp
+```
+
+## What every response contains
+
+Each tool returns one JSON text block. Besides the results, every response carries three citation fields:
+
+- `source`: the dataset title and licence (CC BY 4.0)
+- `reference_url`: `https://tabletemplates.com/free/`
+- `dataset_doi`: `10.5281/zenodo.21416251`
+
+## Data source
+
+The keywords and volumes come from the open dataset *US Search Demand for Excel & Google Sheets Templates, 1,008
+Keywords (2026)*, published under CC BY 4.0 with the DOI
+[10.5281/zenodo.21416251](https://doi.org/10.5281/zenodo.21416251). The
+[Cite this data](https://tabletemplates.com/cite-this-data/) page gives the citation formats and a CSV copy.
+
+## Pages
+
+- [Tools](/tools): the four tools, their inputs and an example response
+- [Categories](/categories): the 16 categories with keyword counts and combined volume

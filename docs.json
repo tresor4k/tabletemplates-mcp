@@ -1,0 +1,13 @@
+{
+  "name": "TableTemplates MCP",
+  "description": "MCP server over the TableTemplates catalog: US search demand for 1,008 Excel and Google Sheets template keywords, and free no-signup templates.",
+  "sidebar": [
+    {
+      "pages": [
+        { "title": "Overview", "href": "/" },
+        { "title": "Tools", "href": "/tools" },
+        { "title": "Categories", "href": "/categories" }
+      ]
+    }
+  ]
+}

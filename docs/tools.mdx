@@ -1,0 +1,77 @@
+---
+title: Tools
+description: The four tools of tabletemplates-mcp, their inputs, ordering rules and an example response.
+---
+
+# Tools
+
+All four tools read the same 1,008-keyword catalog. Matching is a case-insensitive substring test on the keyword text,
+and results are ordered by estimated monthly US search volume, highest first.
+
+## search_templates
+
+Searches all 1,008 keywords.
+
+| Input | Type | Rule |
+|---|---|---|
+| `query` | string | required, at least 2 characters |
+| `limit` | integer | 1 to 50, default 15 |
+
+Returns `query`, `total_matches` and `results`. Each result has `keyword`, `monthly_search_volume_us`, `category` and,
+when one exists, `free_template_url`.
+
+## list_template_categories
+
+No input. Returns the 16 categories with `keywords` (count), `combined_monthly_volume_us`, `top_keyword` and
+`category_url`, ordered by combined volume. The full output is on the [Categories](/categories) page.
+
+## top_template_demand
+
+| Input | Type | Rule |
+|---|---|---|
+| `category` | string | optional, one of the 16 category names |
+| `limit` | integer | 1 to 50, default 10 |
+
+Returns the highest-volume keywords, across the whole catalog or within one category.
+
+## find_free_template
+
+Searches only the 146 keywords that have a free, no-signup template on tabletemplates.com.
+
+| Input | Type | Rule |
+|---|---|---|
+| `topic` | string | required, at least 2 characters |
+| `limit` | integer | 1 to 30, default 10 |
+
+Returns `topic`, `total_matches`, `results` and `browse_all` (`https://tabletemplates.com/free/`). A topic with no free
+template returns `total_matches: 0` and an empty list.
+
+Example call `{ "topic": "invoice", "limit": 2 }` (output of version 0.1.0):
+
+```json
+{
+  "topic": "invoice",
+  "total_matches": 2,
+  "results": [
+    {
+      "keyword": "contractor invoice templates",
+      "monthly_search_volume_us": 220,
+      "category": "invoice-po-quote",
+      "free_template_url": "https://tabletemplates.com/free/contractor-invoice-templates/"
+    },
+    {
+      "keyword": "auto repair invoice templates",
+      "monthly_search_volume_us": 170,
+      "category": "invoice-po-quote",
+      "free_template_url": "https://tabletemplates.com/free/auto-repair-invoice-templates/"
+    }
+  ],
+  "browse_all": "https://tabletemplates.com/free/",
+  "source": "TableTemplates Data & Research Team — US Search Demand for Excel & Google Sheets Templates, 1,008 keywords (2026), CC BY 4.0",
+  "reference_url": "https://tabletemplates.com/free/",
+  "dataset_doi": "10.5281/zenodo.21416251"
+}
+```
+
+The two free templates in this example: [contractor invoice](https://tabletemplates.com/free/contractor-invoice-templates/)
+and [auto repair invoice](https://tabletemplates.com/free/auto-repair-invoice-templates/).
